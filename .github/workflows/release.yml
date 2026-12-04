@@ -178,6 +178,7 @@ jobs:
         with:
           tag_name: ${{ github.ref_name }}
           body: |
+            Build number: #${{ github.run_number }}
             Build version: `${{ env.VERSION }}`
           append_body: true
           files: artifacts/*
