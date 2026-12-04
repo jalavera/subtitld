@@ -164,7 +164,7 @@ jobs:
       - uses: actions/download-artifact@v8
         with:
           path: artifacts
-          pattern: '{pip,appimage,snap,flatpak,windows-*,macos-dmg,haiku}'
+          pattern: '{pip,appimage,snap,flatpak,windows-*,macos-dmg-*,haiku}'
           merge-multiple: true
       - name: Of Haiku's, Subtitld's own package only
         run: |
