@@ -3,6 +3,7 @@
 block_cipher = None
 
 import os
+import platform
 import shutil
 
 # Vosk used to be bundled here (libvosk.dyld at `vosk/`). It's now shipped
@@ -20,7 +21,10 @@ if ffprobe_path:
 # libdatachannel, for live co-editing's direct links between collaborators (packaging/libdatachannel builds it):
 # next to the app, where modules/rtc.py looks, with its licences. Without it the app still runs; collaborators
 # just can't send each other media.
-libdatachannel_dir = os.path.join('packaging', 'libdatachannel', 'dist', 'macos-arm64')
+macos_arch = os.environ.get('MACOS_ARCH', platform.machine())
+if macos_arch == 'AMD64':
+    macos_arch = 'x86_64'
+libdatachannel_dir = os.path.join('packaging', 'libdatachannel', 'dist', f'macos-{macos_arch}')
 libdatachannel_datas = []
 if os.path.isfile(os.path.join(libdatachannel_dir, 'libdatachannel.dylib')):
     binaries_list.append((os.path.join(libdatachannel_dir, 'libdatachannel.dylib'), '.'))
